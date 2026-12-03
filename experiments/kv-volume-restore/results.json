@@ -1,0 +1,37 @@
+{
+  "result": {
+    "mode": "reader",
+    "model": "qwen3",
+    "layers": 28,
+    "prefix_tokens": 24,
+    "block_count": 56,
+    "block_bytes": 49152,
+    "total_bytes": 2752512,
+    "cache_sha256": "1bfce69c31b55b3f601e8fc39fbea86d21f7ebbfb0dfb599770f15b06509dffc",
+    "full_top_token": 2585,
+    "resumed_top_token": 2585,
+    "resumed_logits_sha256": "dde3faa7e36dc972d28e8c364a0c75edc2bce7ff2a832fae0041996c1b13dea7",
+    "resumed_vs_full_max_abs": 0.0
+  },
+  "cpu_image": "vllm/vllm-openai-cpu@sha256:55e3a9470a5f3cc35505bba441bff8984ac605949a11b96790140160186ba455",
+  "model_repo": "Qwen/Qwen3-0.6B",
+  "model_file_sha256": {
+    "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  },
+  "fresh_container_without_mount_blocks": 0,
+  "recipe_generated_mount": [
+    "--mount",
+    "type=volume,src=vllm-kv-cache,dst=/mnt/kv_cache"
+  ],
+  "ui_verified": [
+    "single_node_tp",
+    "multi_node_tp head",
+    "multi_node_tp worker"
+  ],
+  "http_formats_verified": [
+    "Markdown",
+    "JSON"
+  ]
+}
