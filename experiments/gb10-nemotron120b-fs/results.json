@@ -1,0 +1,1048 @@
+{
+  "model": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4",
+  "revision": "ff433f5493e25d631c9f12b5d55c674229923d02",
+  "image": "vllm/vllm-openai@sha256:e40eb98263fa13418dda684147d73e8ec4a2b0e056a37e955dc189cd1b11dd16",
+  "seed_env": "PYTHONHASHSEED=0",
+  "model_weight_bytes": 80297329824,
+  "gpu": "GB10",
+  "model_max_len": 65536,
+  "args": [
+    "--enforce-eager",
+    "--max-num-seqs",
+    "2",
+    "--kv-cache-memory-bytes",
+    "3221225472",
+    "--moe-backend",
+    "marlin",
+    "--kv-cache-dtype",
+    "fp8",
+    "--mamba-ssm-cache-dtype",
+    "float16"
+  ],
+  "staging_bytes": 2147483648,
+  "engine_block_tokens": 4224,
+  "chunk_counts": [
+    4,
+    1
+  ],
+  "generated_tokens": "greedy, maximum 24",
+  "filesystem": "same dedicated local volume across fresh engine processes; separate root per chunk geometry",
+  "default_attempt": {
+    "minimum_host_available_bytes_sampled": 257351680,
+    "stopped_by_guard": true,
+    "docker_oom_killed": false,
+    "shm_limit_bytes": 3221225472,
+    "cgroup_limit_bytes": 110595407872,
+    "gpu_kv_budget_reported_gib": 48.55,
+    "weights_reported_gib": 69.59
+  },
+  "requests": [
+    {
+      "name": "short",
+      "tokens": 4097,
+      "token_ids_sha256": "aaa21d78742ecaa9b076b8a155d929521e61cff4fa6ec30ef36203986103c418",
+      "expected": "4713",
+      "4": {
+        "initial": {
+          "http": 200,
+          "prompt_tokens": 4097,
+          "completion_tokens": 12,
+          "first_token_seconds": 2.6287228649998724,
+          "wall_seconds": 3.2751877379996586,
+          "answer_present": true,
+          "output_ids_sha256": "953097cea95c9f29dcb1f48ab7d8e8456ebc3d75d0f64860adb4781c8907612a",
+          "output_ids": [
+            1032,
+            1052,
+            1055,
+            1049,
+            1051,
+            1046,
+            1032,
+            1052,
+            1055,
+            1049,
+            1051,
+            11
+          ],
+          "model_text": " 4713. 4713",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 0,
+          "filesystem_write_bytes": 0,
+          "storage_after": {
+            "files": 0,
+            "bytes": 0
+          }
+        },
+        "new_process": {
+          "http": 200,
+          "prompt_tokens": 4097,
+          "completion_tokens": 12,
+          "first_token_seconds": 2.5596094139982597,
+          "wall_seconds": 3.2496120119976695,
+          "answer_present": true,
+          "output_ids_sha256": "953097cea95c9f29dcb1f48ab7d8e8456ebc3d75d0f64860adb4781c8907612a",
+          "output_ids": [
+            1032,
+            1052,
+            1055,
+            1049,
+            1051,
+            1046,
+            1032,
+            1052,
+            1055,
+            1049,
+            1051,
+            11
+          ],
+          "model_text": " 4713. 4713",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 0,
+          "filesystem_write_bytes": 0,
+          "storage_after": {
+            "files": 24,
+            "bytes": 1660944384
+          }
+        },
+        "identical_greedy_ids": true
+      },
+      "1": {
+        "initial": {
+          "http": 200,
+          "prompt_tokens": 4097,
+          "completion_tokens": 12,
+          "first_token_seconds": 2.549020099999325,
+          "wall_seconds": 3.232657307999034,
+          "answer_present": true,
+          "output_ids_sha256": "953097cea95c9f29dcb1f48ab7d8e8456ebc3d75d0f64860adb4781c8907612a",
+          "output_ids": [
+            1032,
+            1052,
+            1055,
+            1049,
+            1051,
+            1046,
+            1032,
+            1052,
+            1055,
+            1049,
+            1051,
+            11
+          ],
+          "model_text": " 4713. 4713",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 0,
+          "filesystem_write_bytes": 0,
+          "storage_after": {
+            "files": 92,
+            "bytes": 1591738368
+          }
+        },
+        "new_process": {
+          "http": 200,
+          "prompt_tokens": 4097,
+          "completion_tokens": 12,
+          "first_token_seconds": 2.556604942001286,
+          "wall_seconds": 3.2481018910002604,
+          "answer_present": true,
+          "output_ids_sha256": "953097cea95c9f29dcb1f48ab7d8e8456ebc3d75d0f64860adb4781c8907612a",
+          "output_ids": [
+            1032,
+            1052,
+            1055,
+            1049,
+            1051,
+            1046,
+            1032,
+            1052,
+            1055,
+            1049,
+            1051,
+            11
+          ],
+          "model_text": " 4713. 4713",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 0,
+          "filesystem_write_bytes": 0,
+          "storage_after": {
+            "files": 92,
+            "bytes": 1591738368
+          }
+        },
+        "identical_greedy_ids": true
+      }
+    },
+    {
+      "name": "medium",
+      "tokens": 16385,
+      "token_ids_sha256": "e3983b81c56fb7c2af112966c936663b074776babfd81cedbb8c116f1b07b06f",
+      "expected": "8051",
+      "4": {
+        "initial": {
+          "http": 200,
+          "prompt_tokens": 16385,
+          "completion_tokens": 13,
+          "first_token_seconds": 10.699058250000235,
+          "wall_seconds": 11.439576200999,
+          "answer_present": true,
+          "output_ids_sha256": "59d7ba399fcc3609bc866634f849a3f331bf23df730cfcc10ac96a96d771772f",
+          "output_ids": [
+            1032,
+            1056,
+            1048,
+            1053,
+            1049,
+            1626,
+            13,
+            1010,
+            1056,
+            1048,
+            1053,
+            1049,
+            11
+          ],
+          "model_text": " 8051.\n</think>\n8051",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 0,
+          "filesystem_write_bytes": 0,
+          "storage_after": {
+            "files": 0,
+            "bytes": 0
+          }
+        },
+        "new_process": null,
+        "identical_greedy_ids": null
+      },
+      "1": {
+        "initial": {
+          "http": 200,
+          "prompt_tokens": 16385,
+          "completion_tokens": 23,
+          "first_token_seconds": 10.781954176,
+          "wall_seconds": 12.151172281999607,
+          "answer_present": true,
+          "output_ids_sha256": "2cd334c4cde92967529ab0b8c5269628db934c4c315ff50177256b6fc5b9bac7",
+          "output_ids": [
+            1032,
+            1056,
+            1048,
+            1053,
+            1049,
+            1626,
+            1784,
+            3946,
+            35515,
+            1584,
+            1032,
+            1056,
+            1048,
+            1053,
+            1049,
+            1626,
+            13,
+            1267,
+            1056,
+            1048,
+            1053,
+            1049,
+            11
+          ],
+          "model_text": " 8051.\nThe four digits are 8051.\n</think>\n\n8051",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 0,
+          "filesystem_write_bytes": 138412032,
+          "storage_after": {
+            "files": 92,
+            "bytes": 1591738368
+          }
+        },
+        "new_process": {
+          "http": 200,
+          "prompt_tokens": 16385,
+          "completion_tokens": 13,
+          "first_token_seconds": 2.4465501539998513,
+          "wall_seconds": 3.190290004000417,
+          "answer_present": true,
+          "output_ids_sha256": "59d7ba399fcc3609bc866634f849a3f331bf23df730cfcc10ac96a96d771772f",
+          "output_ids": [
+            1032,
+            1056,
+            1048,
+            1053,
+            1049,
+            1626,
+            13,
+            1010,
+            1056,
+            1048,
+            1053,
+            1049,
+            11
+          ],
+          "model_text": " 8051.\n</think>\n8051",
+          "external_cached_tokens": 12672,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 138412032,
+          "filesystem_write_bytes": 0,
+          "storage_after": {
+            "files": 92,
+            "bytes": 1591738368
+          }
+        },
+        "identical_greedy_ids": false
+      }
+    },
+    {
+      "name": "double",
+      "tokens": 33793,
+      "token_ids_sha256": "d64b2be0cc097496fd42a245ee22a18005b59ed64f950c7b28ab8372c672c7a9",
+      "expected": "6142",
+      "4": {
+        "initial": {
+          "http": 200,
+          "prompt_tokens": 33793,
+          "completion_tokens": 22,
+          "first_token_seconds": 23.050883993000753,
+          "wall_seconds": 24.342064486998424,
+          "answer_present": true,
+          "output_ids_sha256": "64335b0e8b62dc6312fead9568d100b3f04ed27679c25a5e0bb5bd6e58d69f1b",
+          "output_ids": [
+            1032,
+            1054,
+            1049,
+            1052,
+            1050,
+            1046,
+            1531,
+            3946,
+            35515,
+            1584,
+            1032,
+            1054,
+            1049,
+            1052,
+            1050,
+            1046,
+            1032,
+            1054,
+            1049,
+            1052,
+            1050,
+            11
+          ],
+          "model_text": " 6142. The four digits are 6142. 6142",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 0,
+          "filesystem_write_bytes": 484442112,
+          "storage_after": {
+            "files": 18,
+            "bytes": 1245708288
+          }
+        },
+        "new_process": {
+          "http": 200,
+          "prompt_tokens": 33793,
+          "completion_tokens": 22,
+          "first_token_seconds": 0.1922531420023006,
+          "wall_seconds": 1.467601692002063,
+          "answer_present": true,
+          "output_ids_sha256": "64335b0e8b62dc6312fead9568d100b3f04ed27679c25a5e0bb5bd6e58d69f1b",
+          "output_ids": [
+            1032,
+            1054,
+            1049,
+            1052,
+            1050,
+            1046,
+            1531,
+            3946,
+            35515,
+            1584,
+            1032,
+            1054,
+            1049,
+            1052,
+            1050,
+            1046,
+            1032,
+            1054,
+            1049,
+            1052,
+            1050,
+            11
+          ],
+          "model_text": " 6142. The four digits are 6142. 6142",
+          "external_cached_tokens": 33792,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 484442112,
+          "filesystem_write_bytes": 0,
+          "storage_after": {
+            "files": 24,
+            "bytes": 1660944384
+          }
+        },
+        "identical_greedy_ids": true
+      },
+      "1": {
+        "initial": {
+          "http": 200,
+          "prompt_tokens": 33793,
+          "completion_tokens": 22,
+          "first_token_seconds": 23.03702691899889,
+          "wall_seconds": 24.339931577000243,
+          "answer_present": true,
+          "output_ids_sha256": "64335b0e8b62dc6312fead9568d100b3f04ed27679c25a5e0bb5bd6e58d69f1b",
+          "output_ids": [
+            1032,
+            1054,
+            1049,
+            1052,
+            1050,
+            1046,
+            1531,
+            3946,
+            35515,
+            1584,
+            1032,
+            1054,
+            1049,
+            1052,
+            1050,
+            1046,
+            1032,
+            1054,
+            1049,
+            1052,
+            1050,
+            11
+          ],
+          "model_text": " 6142. The four digits are 6142. 6142",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 0,
+          "filesystem_write_bytes": 224919552,
+          "storage_after": {
+            "files": 84,
+            "bytes": 1453326336
+          }
+        },
+        "new_process": {
+          "http": 200,
+          "prompt_tokens": 33793,
+          "completion_tokens": 22,
+          "first_token_seconds": 0.1699461970019911,
+          "wall_seconds": 1.4553235759995005,
+          "answer_present": true,
+          "output_ids_sha256": "64335b0e8b62dc6312fead9568d100b3f04ed27679c25a5e0bb5bd6e58d69f1b",
+          "output_ids": [
+            1032,
+            1054,
+            1049,
+            1052,
+            1050,
+            1046,
+            1531,
+            3946,
+            35515,
+            1584,
+            1032,
+            1054,
+            1049,
+            1052,
+            1050,
+            1046,
+            1032,
+            1054,
+            1049,
+            1052,
+            1050,
+            11
+          ],
+          "model_text": " 6142. The four digits are 6142. 6142",
+          "external_cached_tokens": 33792,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 224919552,
+          "filesystem_write_bytes": 0,
+          "storage_after": {
+            "files": 92,
+            "bytes": 1591738368
+          }
+        },
+        "identical_greedy_ids": true
+      }
+    },
+    {
+      "name": "boundary",
+      "tokens": 50688,
+      "token_ids_sha256": "c1706ed6323c5a9d816699479ddb23ae721f7bcfe3f8b6ef535ac4b9c42f372b",
+      "expected": "3847",
+      "4": {
+        "initial": {
+          "http": 200,
+          "prompt_tokens": 50688,
+          "completion_tokens": 7,
+          "first_token_seconds": 35.292328778999945,
+          "wall_seconds": 35.64812750799683,
+          "answer_present": true,
+          "output_ids_sha256": "23afb7d02d7aa2e67e941ab3484201058f72e8c157444fadec1217ffbc6df375",
+          "output_ids": [
+            1032,
+            1051,
+            1056,
+            1052,
+            1055,
+            1046,
+            11
+          ],
+          "model_text": " 3847.",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 0,
+          "filesystem_write_bytes": 207618048,
+          "storage_after": {
+            "files": 24,
+            "bytes": 1660944384
+          }
+        },
+        "new_process": {
+          "http": 200,
+          "prompt_tokens": 50688,
+          "completion_tokens": 7,
+          "first_token_seconds": 35.331260564998956,
+          "wall_seconds": 35.68265319099737,
+          "answer_present": true,
+          "output_ids_sha256": "23afb7d02d7aa2e67e941ab3484201058f72e8c157444fadec1217ffbc6df375",
+          "output_ids": [
+            1032,
+            1051,
+            1056,
+            1052,
+            1055,
+            1046,
+            11
+          ],
+          "model_text": " 3847.",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 138412032,
+          "filesystem_write_bytes": 69206016,
+          "storage_after": {
+            "files": 24,
+            "bytes": 1660944384
+          }
+        },
+        "identical_greedy_ids": true
+      },
+      "1": {
+        "initial": {
+          "http": 200,
+          "prompt_tokens": 50688,
+          "completion_tokens": 7,
+          "first_token_seconds": 35.14884508600153,
+          "wall_seconds": 35.501196373999846,
+          "answer_present": true,
+          "output_ids_sha256": "23afb7d02d7aa2e67e941ab3484201058f72e8c157444fadec1217ffbc6df375",
+          "output_ids": [
+            1032,
+            1051,
+            1056,
+            1052,
+            1055,
+            1046,
+            11
+          ],
+          "model_text": " 3847.",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 0,
+          "filesystem_write_bytes": 294125568,
+          "storage_after": {
+            "files": 71,
+            "bytes": 1228406784
+          }
+        },
+        "new_process": {
+          "http": 200,
+          "prompt_tokens": 50688,
+          "completion_tokens": 22,
+          "first_token_seconds": 3.2167624620014976,
+          "wall_seconds": 4.510778522999317,
+          "answer_present": true,
+          "output_ids_sha256": "6151fd8f03486feae2491ea02b05a8608759c87d123e10e450e66520ae3fc76b",
+          "output_ids": [
+            1032,
+            1051,
+            1056,
+            1052,
+            1055,
+            1046,
+            1531,
+            3946,
+            35515,
+            1584,
+            1032,
+            1051,
+            1056,
+            1052,
+            1055,
+            1046,
+            1032,
+            1051,
+            1056,
+            1052,
+            1055,
+            11
+          ],
+          "model_text": " 3847. The four digits are 3847. 3847",
+          "external_cached_tokens": 46464,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 276824064,
+          "filesystem_write_bytes": 17301504,
+          "storage_after": {
+            "files": 92,
+            "bytes": 1591738368
+          }
+        },
+        "identical_greedy_ids": false
+      }
+    },
+    {
+      "name": "aligned",
+      "tokens": 50689,
+      "token_ids_sha256": "4349ce0c3be022aedc99999ba2806328169b45c186c4ed87657081672deeb3d2",
+      "expected": "3692",
+      "4": {
+        "initial": {
+          "http": 200,
+          "prompt_tokens": 50689,
+          "completion_tokens": 7,
+          "first_token_seconds": 34.96804726600021,
+          "wall_seconds": 35.31819388200165,
+          "answer_present": true,
+          "output_ids_sha256": "73004090060b07cdd49affc4f7c29345feed75466c1a496aa7d3f4dc3f54f919",
+          "output_ids": [
+            1032,
+            1051,
+            1054,
+            1057,
+            1050,
+            1046,
+            11
+          ],
+          "model_text": " 3692.",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 0,
+          "filesystem_write_bytes": 553648128,
+          "storage_after": {
+            "files": 11,
+            "bytes": 761266176
+          }
+        },
+        "new_process": {
+          "http": 200,
+          "prompt_tokens": 50689,
+          "completion_tokens": 7,
+          "first_token_seconds": 0.28091181600029813,
+          "wall_seconds": 0.6057266099996923,
+          "answer_present": true,
+          "output_ids_sha256": "73004090060b07cdd49affc4f7c29345feed75466c1a496aa7d3f4dc3f54f919",
+          "output_ids": [
+            1032,
+            1051,
+            1054,
+            1057,
+            1050,
+            1046,
+            11
+          ],
+          "model_text": " 3692.",
+          "external_cached_tokens": 50688,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 553648128,
+          "filesystem_write_bytes": 0,
+          "storage_after": {
+            "files": 24,
+            "bytes": 1660944384
+          }
+        },
+        "identical_greedy_ids": true
+      },
+      "1": {
+        "initial": {
+          "http": 200,
+          "prompt_tokens": 50689,
+          "completion_tokens": 7,
+          "first_token_seconds": 35.08129689400084,
+          "wall_seconds": 35.43500235800093,
+          "answer_present": true,
+          "output_ids_sha256": "73004090060b07cdd49affc4f7c29345feed75466c1a496aa7d3f4dc3f54f919",
+          "output_ids": [
+            1032,
+            1051,
+            1054,
+            1057,
+            1050,
+            1046,
+            11
+          ],
+          "model_text": " 3692.",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 0,
+          "filesystem_write_bytes": 294125568,
+          "storage_after": {
+            "files": 54,
+            "bytes": 934281216
+          }
+        },
+        "new_process": {
+          "http": 200,
+          "prompt_tokens": 50689,
+          "completion_tokens": 7,
+          "first_token_seconds": 0.18587746699995478,
+          "wall_seconds": 0.5228791109984741,
+          "answer_present": true,
+          "output_ids_sha256": "73004090060b07cdd49affc4f7c29345feed75466c1a496aa7d3f4dc3f54f919",
+          "output_ids": [
+            1032,
+            1051,
+            1054,
+            1057,
+            1050,
+            1046,
+            11
+          ],
+          "model_text": " 3692.",
+          "external_cached_tokens": 50688,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 294125568,
+          "filesystem_write_bytes": 0,
+          "storage_after": {
+            "files": 92,
+            "bytes": 1591738368
+          }
+        },
+        "identical_greedy_ids": true
+      }
+    },
+    {
+      "name": "within",
+      "tokens": 54913,
+      "token_ids_sha256": "ff26d0d169d1cfe7959bd35dfff1bb6cb396d0927e96ce9137f9b692007aa604",
+      "expected": "5729",
+      "4": {
+        "initial": {
+          "http": 200,
+          "prompt_tokens": 54913,
+          "completion_tokens": 22,
+          "first_token_seconds": 38.32454246799898,
+          "wall_seconds": 39.6066806609997,
+          "answer_present": true,
+          "output_ids_sha256": "5ccafaca8a0ad9662bbe788f96374aaf3775f94d9567eb57bb8b8e186f7f513c",
+          "output_ids": [
+            1032,
+            1053,
+            1055,
+            1050,
+            1057,
+            1046,
+            1531,
+            3946,
+            35515,
+            1584,
+            1032,
+            1053,
+            1055,
+            1050,
+            1057,
+            1046,
+            1032,
+            1053,
+            1055,
+            1050,
+            1057,
+            11
+          ],
+          "model_text": " 5729. The four digits are 5729. 5729",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 0,
+          "filesystem_write_bytes": 207618048,
+          "storage_after": {
+            "files": 21,
+            "bytes": 1453326336
+          }
+        },
+        "new_process": {
+          "http": 200,
+          "prompt_tokens": 54913,
+          "completion_tokens": 22,
+          "first_token_seconds": 38.37059879099979,
+          "wall_seconds": 39.665082867999445,
+          "answer_present": true,
+          "output_ids_sha256": "5ccafaca8a0ad9662bbe788f96374aaf3775f94d9567eb57bb8b8e186f7f513c",
+          "output_ids": [
+            1032,
+            1053,
+            1055,
+            1050,
+            1057,
+            1046,
+            1531,
+            3946,
+            35515,
+            1584,
+            1032,
+            1053,
+            1055,
+            1050,
+            1057,
+            1046,
+            1032,
+            1053,
+            1055,
+            1050,
+            1057,
+            11
+          ],
+          "model_text": " 5729. The four digits are 5729. 5729",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 207618048,
+          "filesystem_write_bytes": 0,
+          "storage_after": {
+            "files": 24,
+            "bytes": 1660944384
+          }
+        },
+        "identical_greedy_ids": true
+      },
+      "1": {
+        "initial": {
+          "http": 200,
+          "prompt_tokens": 54913,
+          "completion_tokens": 22,
+          "first_token_seconds": 38.33165799299968,
+          "wall_seconds": 39.629367123998236,
+          "answer_present": true,
+          "output_ids_sha256": "5ccafaca8a0ad9662bbe788f96374aaf3775f94d9567eb57bb8b8e186f7f513c",
+          "output_ids": [
+            1032,
+            1053,
+            1055,
+            1050,
+            1057,
+            1046,
+            1531,
+            3946,
+            35515,
+            1584,
+            1032,
+            1053,
+            1055,
+            1050,
+            1057,
+            1046,
+            1032,
+            1053,
+            1055,
+            1050,
+            1057,
+            11
+          ],
+          "model_text": " 5729. The four digits are 5729. 5729",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 0,
+          "filesystem_write_bytes": 311427072,
+          "storage_after": {
+            "files": 37,
+            "bytes": 640155648
+          }
+        },
+        "new_process": {
+          "http": 200,
+          "prompt_tokens": 54913,
+          "completion_tokens": 22,
+          "first_token_seconds": 0.17849092899996322,
+          "wall_seconds": 1.463977203999093,
+          "answer_present": true,
+          "output_ids_sha256": "5ccafaca8a0ad9662bbe788f96374aaf3775f94d9567eb57bb8b8e186f7f513c",
+          "output_ids": [
+            1032,
+            1053,
+            1055,
+            1050,
+            1057,
+            1046,
+            1531,
+            3946,
+            35515,
+            1584,
+            1032,
+            1053,
+            1055,
+            1050,
+            1057,
+            1046,
+            1032,
+            1053,
+            1055,
+            1050,
+            1057,
+            11
+          ],
+          "model_text": " 5729. The four digits are 5729. 5729",
+          "external_cached_tokens": 54912,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 311427072,
+          "filesystem_write_bytes": 0,
+          "storage_after": {
+            "files": 92,
+            "bytes": 1591738368
+          }
+        },
+        "identical_greedy_ids": true
+      }
+    },
+    {
+      "name": "longfit",
+      "tokens": 61441,
+      "token_ids_sha256": "419d4832d9c6f5f799dc564debbc467af24b83e5979fb34ee8d045300a60b1b2",
+      "expected": "1642",
+      "4": {
+        "initial": {
+          "http": 200,
+          "prompt_tokens": 61441,
+          "completion_tokens": 7,
+          "first_token_seconds": 43.06446611699721,
+          "wall_seconds": 43.415908691997174,
+          "answer_present": true,
+          "output_ids_sha256": "deacb1ff13341758546fa38385b905adeb107c1787532942f426adefe892a12e",
+          "output_ids": [
+            1032,
+            1049,
+            1054,
+            1052,
+            1050,
+            1046,
+            11
+          ],
+          "model_text": " 1642.",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 0,
+          "filesystem_write_bytes": 207618048,
+          "storage_after": {
+            "files": 3,
+            "bytes": 207618048
+          }
+        },
+        "new_process": {
+          "http": 200,
+          "prompt_tokens": 61441,
+          "completion_tokens": 12,
+          "first_token_seconds": 43.54622757899779,
+          "wall_seconds": 44.20396224199794,
+          "answer_present": true,
+          "output_ids_sha256": "f64ff9cbcd153b51296a6409b6b55e2e8de5ea121b3c8266c4c40fdc3d8d5a64",
+          "output_ids": [
+            1032,
+            1049,
+            1054,
+            1052,
+            1050,
+            1046,
+            1032,
+            1049,
+            1054,
+            1052,
+            1050,
+            11
+          ],
+          "model_text": " 1642. 1642",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 207618048,
+          "filesystem_write_bytes": 0,
+          "storage_after": {
+            "files": 24,
+            "bytes": 1660944384
+          }
+        },
+        "identical_greedy_ids": false
+      },
+      "1": {
+        "initial": {
+          "http": 200,
+          "prompt_tokens": 61441,
+          "completion_tokens": 12,
+          "first_token_seconds": 43.23805023499881,
+          "wall_seconds": 43.85305940499893,
+          "answer_present": true,
+          "output_ids_sha256": "f64ff9cbcd153b51296a6409b6b55e2e8de5ea121b3c8266c4c40fdc3d8d5a64",
+          "output_ids": [
+            1032,
+            1049,
+            1054,
+            1052,
+            1050,
+            1046,
+            1032,
+            1049,
+            1054,
+            1052,
+            1050,
+            11
+          ],
+          "model_text": " 1642. 1642",
+          "external_cached_tokens": 0,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 0,
+          "filesystem_write_bytes": 328728576,
+          "storage_after": {
+            "files": 19,
+            "bytes": 328728576
+          }
+        },
+        "new_process": {
+          "http": 200,
+          "prompt_tokens": 61441,
+          "completion_tokens": 7,
+          "first_token_seconds": 2.0545108139995136,
+          "wall_seconds": 2.364988971999992,
+          "answer_present": true,
+          "output_ids_sha256": "deacb1ff13341758546fa38385b905adeb107c1787532942f426adefe892a12e",
+          "output_ids": [
+            1032,
+            1049,
+            1054,
+            1052,
+            1050,
+            1046,
+            11
+          ],
+          "model_text": " 1642.",
+          "external_cached_tokens": 59136,
+          "device_cached_tokens": 0,
+          "filesystem_read_bytes": 328728576,
+          "filesystem_write_bytes": 0,
+          "storage_after": {
+            "files": 92,
+            "bytes": 1591738368
+          }
+        },
+        "identical_greedy_ids": false
+      }
+    }
+  ]
+}
