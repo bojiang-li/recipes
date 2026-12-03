@@ -49,3 +49,29 @@ python3 measure.py --url http://127.0.0.1:8120 --storage "$KV_DIR" \
 ```
 
 Four-page writer order was `short medium longfit aligned double within boundary`. Reader order was `aligned within double boundary longfit short`. The one-page writer and fresh reader both used `longfit within aligned boundary double medium short`. The prefix counter and the physical disk-read counter measure different things on this hybrid attention and recurrent-state model.
+
+## Token choices after cache reuse
+
+A follow-up used three independent engine processes and four of the same prompts. The writer ran each input cold and warm with one page per filesystem chunk. A fresh process restored from the writer's directory. A third process ran the same inputs cold and warm with the transfer connector omitted. The checkpoint, effective prompt IDs, KV size, FP8 KV, FP16 Mamba state and greedy settings were the same. Each response requested 16 tokens with EOS ignored and the top eight log probabilities. All 20 responses contained their four expected digits.
+
+The two right-hand columns count consecutive identical output token IDs from the beginning of each reply. The last column compares two requests within the device-only process.
+
+| Prompt tokens | Restored external tokens | Filesystem bytes read, MiB | Restored vs device warm | Device cold vs device warm |
+| ---: | ---: | ---: | ---: | ---: |
+| 16,385 | 12,672 | 132 | 6/16 | 13/16 |
+| 50,688 | 46,464 | 264 | 16/16 | 10/16 |
+| 50,689 | 50,688 | 280.5 | 16/16 | 16/16 |
+| 61,441 | 59,136 | 313.5 | 16/16 | 16/16 |
+
+The 16,385-token input first differed at the seventh generated token between the restored process and the warm device-only process. The winner from each ranked among the other process's top three at that position. For the 50,688-token input, the restored and warm device-only sequences matched through all 16 tokens, while the device-only cold and warm sequences first differed at the eleventh token. The independent cold writer and cold device-only processes also disagreed for these two inputs despite zero cache hits. For 50,689 and 61,441 tokens, all five states produced identical sequences. The cache counters show physical disk reads. The device-only differences leave the cause of the token changes open.
+
+Run the writer and fresh reader against one new filesystem volume, then run an independent engine with the transfer option omitted. Use the engine settings above for all three. Mount the prepared public inputs at `/job/inputs`, create `/job/qualitywrite`, `/job/qualityread` and `/job/qualitydevice` for results, and send the cases in the sequence `medium`, `boundary`, `longfit`, `aligned`. Within the writer and device-only process, send each case cold and then warm before moving to the next input. The reader sends each case once as `restored`.
+
+```sh
+python3 quality_probe.py qualitywrite medium cold
+python3 quality_probe.py qualitywrite medium warm
+# Repeat for the other cases and engine states, then reduce the complete set.
+python3 quality_summary.py /job quality-results.json
+```
+
+[All five states, generated IDs, counters and first differing log probabilities](quality-results.json)
